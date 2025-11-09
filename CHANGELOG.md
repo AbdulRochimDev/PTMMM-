@@ -7,6 +7,13 @@ _Last updated: 2025-11-07 14:28:49 UTC_
 [![CI](https://img.shields.io/github/actions/workflow/status/{GITHUB_OWNER}/{GITHUB_REPO}/ci.yml?branch=main)](https://github.com/{GITHUB_OWNER}/{GITHUB_REPO}/actions)
 [![Release Please](https://img.shields.io/github/actions/workflow/status/{GITHUB_OWNER}/{GITHUB_REPO}/release-please.yml?branch=main&label=release-please)](https://github.com/{GITHUB_OWNER}/{GITHUB_REPO}/actions)
 
+## [0.2.0](https://github.com/AbdulRochimDev/PTMMM-/compare/web-v0.1.0...web-v0.2.0) (2025-11-09)
+
+
+### Features
+
+* **api:** secure CORS + OPTIONS handlers for IoT telemetry/scan & public tracking; align rate-limit keys; docs(vercel): deployment + local verify scripts; build: config and assets for Vercel ([9918fdd](https://github.com/AbdulRochimDev/PTMMM-/commit/9918fddd7c1e05e625f49e6d8f399475375fd81d))
+
 ## [Unreleased]
 - Placeholder for unreleased changes. Commit with Conventional Commits (feat/fix/chore/docs/refactor/test/build/ci).
 
