@@ -1,0 +1,110 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v3
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18
+          cache: 'pnpm'
+
+      - name: Install deps
+        run: pnpm install --frozen-lockfile
+
+      - name: Pre-Generation Validation (anti-duplicate)
+        run: pnpm tsx scripts/pregen_validate.ts --ci-scan
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE: ${{ secrets.SUPABASE_SERVICE_ROLE }}
+
+      - name: Lint
+        run: pnpm eslint .
+
+      - name: Typecheck
+        run: pnpm tsc --noEmit
+
+      - name: Unit Tests (Vitest)
+        run: pnpm vitest run --coverage
+
+      - name: Install Playwright Browsers
+        run: pnpm exec playwright install --with-deps
+
+      - name: Start Next.js server
+        run: |
+          pnpm build
+          nohup pnpm start &
+          echo "Waiting for server..."
+          for i in {1..30}; do
+            if curl -s -f http://127.0.0.1:3000/ > /dev/null; then echo "Server is up"; break; fi
+            sleep 2
+          done
+
+      - name: E2E Tests (Playwright)
+        env:
+          BASE_URL: http://127.0.0.1:3000
+          TELEMETRY_TARGET: sheets
+          PUBLIC_LOCATION_DELAY_MIN: 3
+        run: pnpm exec playwright test --reporter=html,line,junit --config=playwright.config.ts --project=chromium
+
+      - name: Upload Playwright HTML Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report
+
+      - name: Upload Playwright JUnit Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-junit
+          path: test-results.xml
+          if-no-files-found: ignore
+
+      - name: Build
+        run: pnpm build
+
+      - name: Post-Generation Lint
+        run: bash scripts/postgen_lint.sh
+
+      - name: Auto-Docs
+        run: pnpm tsx scripts/docs_autoupdate.ts
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: next-build
+          path: .next
+
+  deploy-vercel:
+    needs: build-test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vercel Deploy
+        uses: amondnet/vercel-action@v25
+        with:
+          vercel-token: ${{ secrets.VERCEL_TOKEN }}
+          vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
+          vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
+          working-directory: ./
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}

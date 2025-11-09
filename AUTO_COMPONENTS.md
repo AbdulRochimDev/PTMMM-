@@ -1,0 +1,25 @@
+# AUTO-GENERATED COMPONENTS
+
+- app\api\cron\telemetry-aggregate\route.ts
+- app\api\health\route.ts
+- app\api\iot\telemetry\route.ts
+- app\api\public\tracking\[token]\route.ts
+- app\layout.tsx
+- app\page.tsx
+- db\CHANGELOG.md
+- db\migrations_multi_warehouse.sql
+- db\policies.sql
+- db\policies_multi_warehouse.sql
+- db\registry_generated_component.sql
+- db\rollback.sql
+- db\rpc_exec_sql.sql
+- db\rpc_register_component.sql
+- db\schema.sql
+- db\seed_multi_warehouse.sql
+- scripts\CHANGELOG.md
+- scripts\docs_autoupdate.ts
+- scripts\postgen_lint.sh
+- scripts\pregen_validate.ts
+- scripts\set_badges.ts
+- scripts\validateEnv.ts
+- scripts\version_component.ts

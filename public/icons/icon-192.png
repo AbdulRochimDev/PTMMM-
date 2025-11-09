@@ -1,0 +1,8 @@
+PLACEHOLDER PNG (192x192)
+---------------------------------
+Ganti file ini dengan ikon PNG berukuran 192x192 piksel.
+Contoh pembuatan cepat:
+ - PowerShell: New-Item -ItemType File public/icons/icon-192.png (lalu ganti dengan PNG)
+ - Design: gunakan background solid + huruf awal brand.
+
+Catatan: file ini bukan gambar PNG yang valid; hanya placeholder teks untuk menghindari error 404 selama dev.

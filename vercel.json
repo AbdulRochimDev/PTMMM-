@@ -1,0 +1,8 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/telemetry-aggregate",
+      "schedule": "0 2 * * *"
+    }
+  ]
+}

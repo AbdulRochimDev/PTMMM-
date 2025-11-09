@@ -1,0 +1,5 @@
+#!/usr/bin/env sh
+. "$(dirname "$0")/_/husky.sh"
+pnpm tsx scripts/pregen_validate.ts --ci-scan || exit 1
+pnpm eslint . || exit 1
+pnpm tsc --noEmit || exit 1

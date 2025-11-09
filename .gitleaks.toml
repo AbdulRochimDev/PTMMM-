@@ -1,0 +1,8 @@
+title = "wms gitleaks"
+[allowlist]
+  description = "Allow common test keys and placeholders"
+  regexes = [
+    'replace_with_random_long_token',
+    '-----BEGIN PRIVATE KEY-----',
+    'SUPABASE_SERVICE_ROLE'
+  ]
